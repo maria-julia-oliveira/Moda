@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAISON — Moda Contemporânea</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cream:#FAF8F5;
+  --bone:#F0EDE7;
+  --charcoal:#1A1A18;
+  --ink:#2E2E2B;
+  --dust:#8A8780;
+  --blush:#D4A89A;
+  --blush-light:#F2E8E5;
+  --white:#FFFFFF;
+  --border:#E0DDD8;
+  --r:8px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);font-size:15px;line-height:1.6}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:var(--cream);border-bottom:1px solid var(--border);padding:0 2rem}
+.nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:300;letter-spacing:.3em;color:var(--charcoal);text-decoration:none}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{text-decoration:none;color:var(--dust);font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;transition:color .2s}
+.nav-links a:hover{color:var(--charcoal)}
+.nav-actions{display:flex;align-items:center;gap:1.25rem}
+.cart-btn{position:relative;background:var(--charcoal);color:var(--cream);border:none;padding:.5rem 1.2rem;border-radius:2px;font-family:'DM Sans',sans-serif;font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;gap:.5rem;transition:background .2s}
+.cart-btn:hover{background:var(--ink)}
+.cart-count{background:var(--blush);color:var(--white);border-radius:50%;width:18px;height:18px;font-size:.7rem;display:inline-flex;align-items:center;justify-content:center;font-weight:500}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px}
+.hamburger span{display:block;width:22px;height:1px;background:var(--charcoal)}
+
+/* HERO */
+.hero{max-width:1200px;margin:0 auto;padding:5rem 2rem 4rem;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.hero-text h1{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,6vw,5rem);font-weight:300;line-height:1.1;color:var(--charcoal);margin-bottom:1.5rem}
+.hero-text h1 em{font-style:italic;color:var(--blush)}
+.hero-text p{color:var(--dust);font-size:.95rem;max-width:360px;margin-bottom:2rem;line-height:1.8}
+.btn-primary{display:inline-block;background:var(--charcoal);color:var(--cream);padding:.85rem 2.2rem;text-decoration:none;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;border:none;cursor:pointer;transition:background .2s;border-radius:2px}
+.btn-primary:hover{background:var(--ink)}
+.btn-outline{display:inline-block;border:1px solid var(--charcoal);color:var(--charcoal);padding:.8rem 2rem;text-decoration:none;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;background:none;transition:all .2s;border-radius:2px;margin-left:1rem}
+.btn-outline:hover{background:var(--charcoal);color:var(--cream)}
+.hero-visual{background:var(--bone);border-radius:4px;aspect-ratio:3/4;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.hero-visual svg{width:100%;height:100%}
+
+/* FILTERS */
+.filters-bar{max-width:1200px;margin:0 auto;padding:0 2rem 2rem;display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
+.filter-btn{background:none;border:1px solid var(--border);color:var(--dust);padding:.4rem 1rem;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:all .2s;font-family:'DM Sans',sans-serif}
+.filter-btn:hover,.filter-btn.active{background:var(--charcoal);color:var(--cream);border-color:var(--charcoal)}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:300;color:var(--charcoal);margin-bottom:.25rem}
+.section-sub{color:var(--dust);font-size:.85rem;margin-bottom:2rem}
+
+/* PRODUCTS */
+.products-section{max-width:1200px;margin:0 auto;padding:0 2rem 5rem}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:2rem}
+.product-card{cursor:pointer;group:true}
+.product-img{background:var(--bone);aspect-ratio:3/4;border-radius:4px;overflow:hidden;position:relative;margin-bottom:1rem}
+.product-img svg{width:100%;height:100%;transition:transform .4s ease}
+.product-card:hover .product-img svg{transform:scale(1.03)}
+.product-badge{position:absolute;top:.75rem;left:.75rem;background:var(--charcoal);color:var(--cream);font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;padding:.2rem .6rem;border-radius:1px}
+.product-badge.sale{background:var(--blush)}
+.quick-add{position:absolute;bottom:-50px;left:0;right:0;background:rgba(26,26,24,.9);color:var(--cream);border:none;padding:.9rem;font-family:'DM Sans',sans-serif;font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;transition:bottom .3s ease;width:100%}
+.product-card:hover .quick-add{bottom:0}
+.product-name{font-size:.95rem;color:var(--charcoal);margin-bottom:.25rem}
+.product-cat{font-size:.8rem;color:var(--dust);margin-bottom:.5rem;text-transform:uppercase;letter-spacing:.08em}
+.product-price{font-size:.95rem;color:var(--charcoal);font-weight:500}
+.product-price s{color:var(--dust);font-weight:300;margin-right:.4rem}
+
+/* BANNER */
+.banner{background:var(--charcoal);color:var(--cream);padding:5rem 2rem;text-align:center;margin:2rem 0}
+.banner h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,5vw,3.5rem);font-weight:300;margin-bottom:1rem}
+.banner p{color:rgba(250,248,245,.6);max-width:500px;margin:0 auto 2rem;font-size:.95rem}
+
+/* CART OVERLAY */
+.cart-overlay{position:fixed;inset:0;background:rgba(26,26,24,.5);z-index:200;opacity:0;pointer-events:none;transition:opacity .3s}
+.cart-overlay.open{opacity:1;pointer-events:all}
+.cart-drawer{position:fixed;top:0;right:-100%;width:min(420px,100vw);height:100vh;background:var(--cream);z-index:201;transition:right .35s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;box-shadow:-4px 0 40px rgba(0,0,0,.12)}
+.cart-drawer.open{right:0}
+.cart-header{padding:1.5rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.cart-header h2{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:300}
+.close-btn{background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--dust);line-height:1;padding:.25rem}
+.close-btn:hover{color:var(--charcoal)}
+.cart-items{flex:1;overflow-y:auto;padding:1.5rem}
+.cart-item{display:grid;grid-template-columns:80px 1fr auto;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--border);align-items:start}
+.cart-item-img{background:var(--bone);border-radius:4px;aspect-ratio:3/4;overflow:hidden}
+.cart-item-img svg{width:100%;height:100%}
+.cart-item-name{font-size:.9rem;color:var(--charcoal);margin-bottom:.2rem}
+.cart-item-detail{font-size:.8rem;color:var(--dust)}
+.qty-ctrl{display:flex;align-items:center;gap:.5rem;margin-top:.5rem}
+.qty-btn{background:none;border:1px solid var(--border);color:var(--charcoal);width:26px;height:26px;cursor:pointer;border-radius:2px;font-size:.9rem;display:inline-flex;align-items:center;justify-content:center;transition:all .2s}
+.qty-btn:hover{background:var(--charcoal);color:var(--cream)}
+.qty-num{font-size:.85rem;min-width:20px;text-align:center}
+.item-price{font-size:.9rem;font-weight:500;color:var(--charcoal)}
+.remove-item{background:none;border:none;color:var(--dust);cursor:pointer;font-size:.8rem;display:block;margin-top:.5rem;text-decoration:underline;font-family:'DM Sans',sans-serif}
+.remove-item:hover{color:var(--charcoal)}
+.cart-footer{padding:1.5rem;border-top:1px solid var(--border)}
+.subtotal-row{display:flex;justify-content:space-between;margin-bottom:.5rem;font-size:.9rem}
+.total-row{display:flex;justify-content:space-between;margin-bottom:1.5rem;font-weight:500}
+.total-row span:last-child{font-size:1.1rem}
+.checkout-btn{width:100%;background:var(--charcoal);color:var(--cream);border:none;padding:1rem;font-family:'DM Sans',sans-serif;font-size:.85rem;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:background .2s}
+.checkout-btn:hover{background:var(--ink)}
+.empty-cart{text-align:center;padding:3rem 1rem;color:var(--dust)}
+.empty-cart p{margin-bottom:1rem}
+
+/* SIZE MODAL */
+.size-modal-overlay{position:fixed;inset:0;background:rgba(26,26,24,.5);z-index:300;opacity:0;pointer-events:none;transition:opacity .3s;display:flex;align-items:flex-end;justify-content:center}
+.size-modal-overlay.open{opacity:1;pointer-events:all}
+.size-modal{background:var(--cream);width:min(500px,100vw);border-radius:8px 8px 0 0;padding:2rem;transform:translateY(100%);transition:transform .35s cubic-bezier(.4,0,.2,1)}
+.size-modal-overlay.open .size-modal{transform:translateY(0)}
+.size-modal h3{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:300;margin-bottom:1.5rem}
+.size-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin-bottom:1.5rem}
+.size-opt{border:1px solid var(--border);background:none;color:var(--charcoal);padding:.6rem;text-align:center;font-size:.85rem;cursor:pointer;border-radius:2px;font-family:'DM Sans',sans-serif;transition:all .2s}
+.size-opt:hover,.size-opt.selected{background:var(--charcoal);color:var(--cream);border-color:var(--charcoal)}
+.size-opt.unavailable{opacity:.35;cursor:not-allowed}
+.add-to-cart-modal{width:100%;background:var(--charcoal);color:var(--cream);border:none;padding:1rem;font-family:'DM Sans',sans-serif;font-size:.85rem;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:background .2s;margin-top:.5rem}
+.add-to-cart-modal:hover{background:var(--ink)}
+.add-to-cart-modal:disabled{opacity:.4;cursor:not-allowed}
+
+/* CHECKOUT MODAL */
+.checkout-overlay{position:fixed;inset:0;background:rgba(26,26,24,.5);z-index:400;opacity:0;pointer-events:none;transition:opacity .3s;display:flex;align-items:center;justify-content:center;padding:1rem}
+.checkout-overlay.open{opacity:1;pointer-events:all}
+.checkout-modal{background:var(--cream);width:min(560px,100%);border-radius:8px;padding:2.5rem;transform:scale(.95);transition:transform .3s;max-height:90vh;overflow-y:auto}
+.checkout-overlay.open .checkout-modal{transform:scale(1)}
+.checkout-modal h2{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:300;margin-bottom:2rem;color:var(--charcoal)}
+.form-group{margin-bottom:1.25rem}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+label{display:block;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dust);margin-bottom:.4rem}
+input,select{width:100%;background:var(--bone);border:1px solid var(--border);color:var(--charcoal);padding:.7rem .9rem;font-family:'DM Sans',sans-serif;font-size:.9rem;border-radius:4px;outline:none;transition:border-color .2s}
+input:focus,select:focus{border-color:var(--charcoal)}
+.form-section{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--charcoal);margin:1.5rem 0 1rem;padding-bottom:.5rem;border-bottom:1px solid var(--border)}
+.order-summary{background:var(--bone);border-radius:4px;padding:1.25rem;margin-bottom:1.5rem}
+.order-summary-row{display:flex;justify-content:space-between;font-size:.85rem;padding:.25rem 0;color:var(--dust)}
+.order-summary-row.total{color:var(--charcoal);font-weight:500;border-top:1px solid var(--border);margin-top:.5rem;padding-top:.75rem}
+.success-state{text-align:center;padding:2rem 0}
+.success-state svg{margin-bottom:1rem}
+.success-state h3{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:300;margin-bottom:.75rem}
+.success-state p{color:var(--dust);font-size:.9rem}
+
+/* TOAST */
+.toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(100px);background:var(--charcoal);color:var(--cream);padding:.8rem 1.5rem;border-radius:4px;font-size:.85rem;z-index:500;transition:transform .3s;white-space:nowrap}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+/* FOOTER */
+footer{background:var(--charcoal);color:rgba(250,248,245,.5);padding:4rem 2rem;text-align:center}
+footer .logo-footer{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:300;letter-spacing:.3em;color:var(--cream);display:block;margin-bottom:1.5rem}
+footer p{font-size:.8rem;line-height:2}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .hero{grid-template-columns:1fr;gap:2.5rem;padding-top:3rem}
+  .hero-visual{display:none}
+  .hero-text h1{font-size:clamp(2.2rem,10vw,3.5rem)}
+  .products-grid{grid-template-columns:repeat(2,1fr);gap:1rem}
+  .form-row{grid-template-columns:1fr}
+  nav{padding:0 1rem}
+  .products-section,.hero,.filters-bar{padding-left:1rem;padding-right:1rem}
+}
+@media(max-width:420px){
+  .products-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo">MAISON</a>
+    <ul class="nav-links">
+      <li><a href="#produtos">Coleção</a></li>
+      <li><a href="#">Novidades</a></li>
+      <li><a href="#">Lookbook</a></li>
+      <li><a href="#">Sobre</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="cart-btn" onclick="toggleCart()">
+        Carrinho <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <h1>Elegância<br>que <em>fala</em><br>por si</h1>
+    <p>Peças atemporais criadas para mulheres que sabem exatamente quem são. Tecidos premium, cortes precisos.</p>
+    <a href="#produtos" class="btn-primary">Ver Coleção</a>
+    <a href="#" class="btn-outline">Lookbook</a>
+  </div>
+  <div class="hero-visual">
+    <svg viewBox="0 0 400 540" xmlns="http://www.w3.org/2000/svg">
+      <rect width="400" height="540" fill="#F0EDE7"/>
+      <ellipse cx="200" cy="120" rx="55" ry="65" fill="#D4A89A" opacity=".35"/>
+      <rect x="130" y="175" width="140" height="220" rx="4" fill="#2E2E2B" opacity=".08"/>
+      <path d="M145 180 Q200 165 255 180 L265 395 Q200 410 135 395 Z" fill="#2E2E2B" opacity=".12"/>
+      <path d="M145 180 Q170 170 200 168 Q230 170 255 180" stroke="#D4A89A" stroke-width="1.5" fill="none"/>
+      <rect x="170" y="395" width="20" height="80" rx="2" fill="#2E2E2B" opacity=".1"/>
+      <rect x="210" y="395" width="20" height="80" rx="2" fill="#2E2E2B" opacity=".1"/>
+      <text x="200" y="510" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="14" fill="#8A8780" letter-spacing="4">MAISON</text>
+    </svg>
+  </div>
+</section>
+
+<!-- FILTERS -->
+<div id="produtos" class="filters-bar">
+  <button class="filter-btn active" onclick="filterProducts('all',this)">Tudo</button>
+  <button class="filter-btn" onclick="filterProducts('tops',this)">Blusas</button>
+  <button class="filter-btn" onclick="filterProducts('bottoms',this)">Calças</button>
+  <button class="filter-btn" onclick="filterProducts('dresses',this)">Vestidos</button>
+  <button class="filter-btn" onclick="filterProducts('outerwear',this)">Casacos</button>
+  <button class="filter-btn" onclick="filterProducts('accessories',this)">Acessórios</button>
+</div>
+
+<!-- PRODUCTS -->
+<section class="products-section">
+  <p class="section-title">Coleção Outono 2025</p>
+  <p class="section-sub">32 peças · Tecidos naturais e sustentáveis</p>
+  <div class="products-grid" id="productsGrid"></div>
+</section>
+
+<!-- BANNER -->
+<div class="banner">
+  <h2>Frete grátis em compras acima de R$ 350</h2>
+  <p>Entrega em todo o Brasil em até 5 dias úteis. Troca gratuita por 30 dias.</p>
+  <a href="#produtos" class="btn-primary" style="background:var(--blush)">Comprar Agora</a>
+</div>
+
+<!-- CART DRAWER -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <h2>Meu Carrinho</h2>
+    <button class="close-btn" onclick="toggleCart()">×</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="subtotal-row"><span>Subtotal</span><span id="subtotal">R$ 0</span></div>
+    <div class="subtotal-row"><span>Frete</span><span id="frete">Calcular no checkout</span></div>
+    <div class="total-row"><span>Total</span><span id="total">R$ 0</span></div>
+    <button class="checkout-btn" onclick="openCheckout()">Finalizar Compra</button>
+  </div>
+</div>
+
+<!-- SIZE MODAL -->
+<div class="size-modal-overlay" id="sizeOverlay" onclick="closeSizeModal(event)">
+  <div class="size-modal">
+    <h3 id="sizeModalTitle">Escolha o tamanho</h3>
+    <div class="size-grid" id="sizeGrid"></div>
+    <button class="add-to-cart-modal" id="addToCartBtn" onclick="confirmAddToCart()" disabled>Adicionar ao Carrinho</button>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="checkout-overlay" id="checkoutOverlay" onclick="closeCheckoutModal(event)">
+  <div class="checkout-modal" id="checkoutModal">
+    <div id="checkoutForm">
+      <h2>Finalizar Compra</h2>
+      <div class="order-summary" id="checkoutSummary"></div>
+      <p class="form-section">Dados Pessoais</p>
+      <div class="form-row">
+        <div class="form-group"><label>Nome</label><input type="text" placeholder="Maria Silva" id="fname"></div>
+        <div class="form-group"><label>Sobrenome</label><input type="text" placeholder="Oliveira" id="lname"></div>
+      </div>
+      <div class="form-group"><label>E-mail</label><input type="email" placeholder="maria@email.com" id="femail"></div>
+      <div class="form-group"><label>Telefone</label><input type="tel" placeholder="(11) 99999-9999" id="fphone"></div>
+      <p class="form-section">Endereço de Entrega</p>
+      <div class="form-group"><label>CEP</label><input type="text" placeholder="00000-000" id="fcep"></div>
+      <div class="form-group"><label>Endereço</label><input type="text" placeholder="Rua das Flores, 123" id="faddr"></div>
+      <div class="form-row">
+        <div class="form-group"><label>Cidade</label><input type="text" placeholder="São Paulo" id="fcity"></div>
+        <div class="form-group"><label>Estado</label>
+          <select id="fstate">
+            <option value="">Selecione</option>
+            <option>SP</option><option>RJ</option><option>MG</option><option>RS</option><option>PR</option><option>SC</option><option>BA</option><option>CE</option><option>PE</option><option>DF</option>
+          </select>
+        </div>
+      </div>
+      <p class="form-section">Pagamento</p>
+      <div class="form-group"><label>Número do Cartão</label><input type="text" placeholder="0000 0000 0000 0000" id="fcard" maxlength="19"></div>
+      <div class="form-row">
+        <div class="form-group"><label>Validade</label><input type="text" placeholder="MM/AA" id="fexp" maxlength="5"></div>
+        <div class="form-group"><label>CVV</label><input type="text" placeholder="123" id="fcvv" maxlength="3"></div>
+      </div>
+      <button class="checkout-btn" style="margin-top:1rem" onclick="placeOrder()">Confirmar Pedido</button>
+    </div>
+    <div id="checkoutSuccess" class="success-state" style="display:none">
+      <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
+        <circle cx="30" cy="30" r="29" stroke="#D4A89A" stroke-width="2"/>
+        <path d="M18 30l9 9 15-18" stroke="#D4A89A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <h3>Pedido confirmado!</h3>
+      <p>Você receberá um e-mail de confirmação em breve.<br>Prazo de entrega: 3 a 5 dias úteis.</p>
+      <button class="btn-primary" style="margin-top:2rem" onclick="finishOrder()">Continuar Comprando</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- FOOTER -->
+<footer>
+  <span class="logo-footer">MAISON</span>
+  <p>© 2025 Maison — Moda Contemporânea Brasileira<br>
+  Atendimento: contato@maison.com.br · (11) 3000-0000<br>
+  CNPJ 00.000.000/0001-00 · São Paulo, Brasil</p>
+</footer>
+
+<script>
+const products = [
+  {id:1,name:'Blusa Estruturada',cat:'tops',price:289,badge:'Novo',sizes:['P','M','G'],color:'#D4C5B5',
+    svg:`<svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="400" fill="#EDE8E2"/><path d="M80 100 Q150 80 220 100 L240 320 Q150 340 60 320 Z" fill="#D4C5B5"/><path d="M80 100 L50 140 L90 155 L95 105" fill="#C4B5A5"/><path d="M220 100 L250 140 L210 155 L205 105" fill="#C4B5A5"/><rect x="120" y="140" width="60" height="2" rx="1" fill="#8A7A6A" opacity=".4"/></svg>`},
+  {id:2,name:'Calça Palazzo',cat:'bottoms',price:420,sizes:['PP','P','M','G','GG'],color:'#2E2E2B',
+    svg:`<svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="400" fill="#EDE8E2"/><rect x="90" y="60" width="120" height="60" rx="3" fill="#3A3A38"/><rect x="90" y="115" width="55" height="240" rx="3" fill="#2E2E2B"/><rect x="155" y="115" width="55" height="240" rx="3" fill="#2E2E2B"/><rect x="110" y="68" width="80" height="6" rx="2" fill="#1A1A18"/></svg>`},
+  {id:3,name:'Vestido Midi',cat:'dresses',price:580,badge:'Sale',sale:780,sizes:['P','M','G'],color:'#C8A882',
+    svg:`<svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="400" fill="#EDE8E2"/><path d="M110 60 Q150 45 190 60 L200 180 Q200 360 150 375 Q100 360 100 180 Z" fill="#C8A882"/><path d="M110 60 L85 110 L105 120 L108 68" fill="#B89872"/><path d="M190 60 L215 110 L195 120 L192 68" fill="#B89872"/><ellipse cx="150" cy="55" rx="30" ry="8" fill="#C8A882"/></svg>`},
+  {id:4,name:'Casaco Trench',cat:'outerwear',price:890,badge:'Novo',sizes:['P','M','G','GG'],color:'#C4A882',
+    svg:`<svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="400" fill="#EDE8E2"/><path d="M70 80 Q150 60 230 80 L250 380 Q150 395 50 380 Z" fill="#C4A882"/><path d="M70 80 L30 130 L80 150 L80 90" fill="#B49872"/><path d="M230 80 L270 130 L220 150 L220 90" fill="#B49872"/><rect x="147" y="140" width="6" height="200" fill="#A88862" opacity=".5"/><rect x="130" y="150" width="40" height="8" rx="2" fill="#A88862" opacity=".4"/><rect x="130" y="180" width="40" height="8" rx="2" fill="#A88862" opacity=".4"/><rect x="130" y="210" width="40" height="8" rx="2" fill="#A88862" opacity=".4"/></svg>`},
+  {id:5,name:'Camiseta Oversized',cat:'tops',price:195,sizes:['P','M','G','GG'],color:'#F0EDE7',
+    svg:`<svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="400" fill="#EDE8E2"/><path d="M60 90 Q150 70 240 90 L255 300 Q150 318 45 300 Z" fill="#E8E4DE"/><path d="M60 90 L25 135 L70 150 L72 98" fill="#D8D4CE"/><path d="M240 90 L275 135 L230 150 L228 98" fill="#D8D4CE"/><ellipse cx="150" cy="82" rx="40" ry="12" fill="#E8E4DE"/></svg>`},
+  {id:6,name:'Saia Lápis',cat:'bottoms',price:345,sizes:['PP','P','M','G'],color:'#8A6A5A',
+    svg:`<svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="400" fill="#EDE8E2"/><path d="M100 80 L200 80 L220 370 L80 370 Z" fill="#8A6A5A"/><rect x="98" y="78" width="104" height="18" rx="2" fill="#6A4A3A"/><path d="M100 80 Q150 75 200 80" stroke="#7A5A4A" stroke-width="1" fill="none"/></svg>`},
+  {id:7,name:'Vestido Slip',cat:'dresses',price:460,sizes:['P','M','G'],color:'#E8D5C0',
+    svg:`<svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="400" fill="#EDE8E2"/><path d="M115 50 L185 50 L200 380 L100 380 Z" fill="#E8D5C0"/><line x1="115" y1="50" x2="105" y2="80" stroke="#D4C0AA" stroke-width="1.5"/><line x1="185" y1="50" x2="195" y2="80" stroke="#D4C0AA" stroke-width="1.5"/><path d="M115 50 Q150 42 185 50" stroke="#D4C0AA" stroke-width="1" fill="none" stroke-dasharray="3,3"/></svg>`},
+  {id:8,name:'Blazer Oversized',cat:'outerwear',price:750,badge:'Sale',sale:990,sizes:['P','M','G','GG'],color:'#4A4A48',
+    svg:`<svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="400" fill="#EDE8E2"/><path d="M75 70 Q150 55 225 70 L235 370 Q150 382 65 370 Z" fill="#4A4A48"/><path d="M75 70 L40 125 L85 140 L85 80" fill="#3A3A38"/><path d="M225 70 L260 125 L215 140 L215 80" fill="#3A3A38"/><path d="M150 100 L135 370" stroke="#3A3A38" stroke-width="2"/><path d="M150 100 L165 370" stroke="#3A3A38" stroke-width="2"/><circle cx="158" cy="200" r="5" fill="#5A5A58"/><circle cx="158" cy="230" r="5" fill="#5A5A58"/></svg>`},
+  {id:9,name:'Lenço de Seda',cat:'accessories',price:180,sizes:['Único'],color:'#D4A89A',
+    svg:`<svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="400" fill="#EDE8E2"/><path d="M80 100 L220 100 L270 300 L150 370 L30 300 Z" fill="#D4A89A" opacity=".85"/><path d="M80 100 L220 100 L270 300 L150 370 L30 300 Z" stroke="#C4907A" stroke-width="2" fill="none"/><path d="M100 130 Q150 120 200 130 Q220 200 200 270 Q150 290 100 270 Q80 200 100 130" stroke="#E8C0B0" stroke-width="1" fill="none" opacity=".5"/></svg>`},
+  {id:10,name:'Cinto de Couro',cat:'accessories',price:220,sizes:['P','M','G'],color:'#5A3A28',
+    svg:`<svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="400" fill="#EDE8E2"/><rect x="30" y="185" width="240" height="30" rx="4" fill="#5A3A28"/><rect x="30" y="188" width="240" height="4" rx="2" fill="#6A4A38" opacity=".5"/><rect x="140" y="175" width="30" height="50" rx="3" fill="#8A6A52"/><rect x="148" y="183" width="14" height="34" rx="1" fill="#5A3A28"/><circle cx="155" cy="200" r="5" fill="#C8A882" stroke="#A88862" stroke-width="1"/></svg>`},
+  {id:11,name:'Cardigan Tricô',cat:'tops',price:390,sizes:['P','M','G'],color:'#D8C8A0',
+    svg:`<svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="400" fill="#EDE8E2"/><path d="M75 85 Q150 65 225 85 L235 340 Q150 355 65 340 Z" fill="#D8C8A0"/><path d="M75 85 L35 135 L80 148 L80 95" fill="#C8B890"/><path d="M225 85 L265 135 L220 148 L220 95" fill="#C8B890"/><path d="M80 130 L220 130" stroke="#C8B890" stroke-width="1.5" stroke-dasharray="4,4"/><path d="M80 150 L220 150" stroke="#C8B890" stroke-width="1.5" stroke-dasharray="4,4"/><path d="M80 170 L220 170" stroke="#C8B890" stroke-width="1.5" stroke-dasharray="4,4"/><path d="M80 190 L220 190" stroke="#C8B890" stroke-width="1.5" stroke-dasharray="4,4"/></svg>`},
+  {id:12,name:'Calça Wide Leg',cat:'bottoms',price:460,badge:'Novo',sizes:['PP','P','M','G','GG'],color:'#B8A898',
+    svg:`<svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="400" fill="#EDE8E2"/><rect x="100" y="55" width="100" height="55" rx="3" fill="#A89888"/><path d="M100 108 L55 390 L145 390 L150 115" fill="#B8A898"/><path d="M200 108 L245 390 L155 390 L150 115" fill="#B8A898"/><rect x="118" y="63" width="64" height="5" rx="2" fill="#988878"/></svg>`},
+];
+
+let cart = [];
+let currentProduct = null;
+let selectedSize = null;
+
+function renderProducts(filter='all'){
+  const grid = document.getElementById('productsGrid');
+  const filtered = filter==='all' ? products : products.filter(p=>p.cat===filter);
+  grid.innerHTML = filtered.map(p=>`
+    <div class="product-card" onclick="openSizeModal(${p.id})">
+      <div class="product-img">
+        ${p.badge?`<span class="product-badge${p.badge==='Sale'?' sale':''}">${p.badge}</span>`:''}
+        ${p.svg}
+        <button class="quick-add" onclick="event.stopPropagation();openSizeModal(${p.id})">Escolher Tamanho</button>
+      </div>
+      <p class="product-cat">${catLabel(p.cat)}</p>
+      <p class="product-name">${p.name}</p>
+      <p class="product-price">${p.sale?`<s>R$ ${p.sale}</s>`:''} R$ ${p.price.toFixed(2).replace('.',',')}</p>
+    </div>
+  `).join('');
+}
+
+function catLabel(c){
+  const m={tops:'Blusas',bottoms:'Calças & Saias',dresses:'Vestidos',outerwear:'Casacos',accessories:'Acessórios'};
+  return m[c]||c;
+}
+
+function filterProducts(cat,btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProducts(cat);
+}
+
+function openSizeModal(id){
+  currentProduct = products.find(p=>p.id===id);
+  selectedSize = null;
+  document.getElementById('sizeModalTitle').textContent = currentProduct.name;
+  const addBtn = document.getElementById('addToCartBtn');
+  addBtn.disabled = true;
+  addBtn.textContent = 'Adicionar ao Carrinho';
+  const sizeGrid = document.getElementById('sizeGrid');
+  sizeGrid.innerHTML = currentProduct.sizes.map(s=>`
+    <button class="size-opt" onclick="selectSize('${s}',this)">${s}</button>
+  `).join('');
+  document.getElementById('sizeOverlay').classList.add('open');
+}
+
+function selectSize(size, btn){
+  document.querySelectorAll('.size-opt').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
+  selectedSize = size;
+  const addBtn = document.getElementById('addToCartBtn');
+  addBtn.disabled = false;
+  addBtn.textContent = `Adicionar — R$ ${currentProduct.price.toFixed(2).replace('.',',')}`;
+}
+
+function closeSizeModal(e){
+  if(e.target===document.getElementById('sizeOverlay'))
+    document.getElementById('sizeOverlay').classList.remove('open');
+}
+
+function confirmAddToCart(){
+  if(!selectedSize||!currentProduct) return;
+  const existing = cart.find(i=>i.id===currentProduct.id&&i.size===selectedSize);
+  if(existing){ existing.qty++; }
+  else{ cart.push({...currentProduct,size:selectedSize,qty:1}); }
+  updateCartUI();
+  document.getElementById('sizeOverlay').classList.remove('open');
+  showToast(`${currentProduct.name} (${selectedSize}) adicionado!`);
+}
+
+function updateCartUI(){
+  const count = cart.reduce((a,i)=>a+i.qty,0);
+  document.getElementById('cartCount').textContent = count;
+  const cartItems = document.getElementById('cartItems');
+  const cartFooter = document.getElementById('cartFooter');
+  if(cart.length===0){
+    cartItems.innerHTML = '<div class="empty-cart"><p>Seu carrinho está vazio.</p><p style="font-size:.85rem">Explore nossa coleção e adicione peças incríveis.</p></div>';
+    cartFooter.style.display='none';
+    return;
+  }
+  cartFooter.style.display='block';
+  cartItems.innerHTML = cart.map((item,idx)=>`
+    <div class="cart-item">
+      <div class="cart-item-img">${item.svg}</div>
+      <div>
+        <p class="cart-item-name">${item.name}</p>
+        <p class="cart-item-detail">Tamanho: ${item.size}</p>
+        <div class="qty-ctrl">
+          <button class="qty-btn" onclick="changeQty(${idx},-1)">−</button>
+          <span class="qty-num">${item.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${idx},1)">+</button>
+        </div>
+        <button class="remove-item" onclick="removeItem(${idx})">Remover</button>
+      </div>
+      <span class="item-price">R$ ${(item.price*item.qty).toFixed(2).replace('.',',')}</span>
+    </div>
+  `).join('');
+  const sub = cart.reduce((a,i)=>a+i.price*i.qty,0);
+  document.getElementById('subtotal').textContent = `R$ ${sub.toFixed(2).replace('.',',')}`;
+  document.getElementById('total').textContent = `R$ ${sub.toFixed(2).replace('.',',')}`;
+}
+
+function changeQty(idx,delta){
+  cart[idx].qty += delta;
+  if(cart[idx].qty<=0) cart.splice(idx,1);
+  updateCartUI();
+}
+
+function removeItem(idx){
+  cart.splice(idx,1);
+  updateCartUI();
+}
+
+function toggleCart(){
+  document.getElementById('cartOverlay').classList.toggle('open');
+  document.getElementById('cartDrawer').classList.toggle('open');
+}
+
+function openCheckout(){
+  toggleCart();
+  const sub = cart.reduce((a,i)=>a+i.price*i.qty,0);
+  const summary = document.getElementById('checkoutSummary');
+  summary.innerHTML = cart.map(i=>`
+    <div class="order-summary-row"><span>${i.name} × ${i.qty} (${i.size})</span><span>R$ ${(i.price*i.qty).toFixed(2).replace('.',',')}</span></div>
+  `).join('') + `<div class="order-summary-row total"><span>Total</span><span>R$ ${sub.toFixed(2).replace('.',',')}</span></div>`;
+  document.getElementById('checkoutForm').style.display='block';
+  document.getElementById('checkoutSuccess').style.display='none';
+  document.getElementById('checkoutOverlay').classList.add('open');
+}
+
+function closeCheckoutModal(e){
+  if(e.target===document.getElementById('checkoutOverlay'))
+    document.getElementById('checkoutOverlay').classList.remove('open');
+}
+
+function placeOrder(){
+  const fields=['fname','lname','femail','fphone','fcep','faddr','fcity','fstate','fcard','fexp','fcvv'];
+  const empty = fields.filter(f=>!document.getElementById(f).value.trim());
+  if(empty.length>0){ showToast('Preencha todos os campos.'); return; }
+  document.getElementById('checkoutForm').style.display='none';
+  document.getElementById('checkoutSuccess').style.display='block';
+}
+
+function finishOrder(){
+  cart=[];
+  updateCartUI();
+  document.getElementById('checkoutOverlay').classList.remove('open');
+  fields=['fname','lname','femail','fphone','fcep','faddr','fcity','fstate','fcard','fexp','fcvv'];
+  fields.forEach(f=>{ const el=document.getElementById(f); if(el) el.value=''; });
+  showToast('Obrigada pela compra! 🎉');
+}
+
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+// Card formatting
+document.addEventListener('input',e=>{
+  if(e.target.id==='fcard'){
+    let v=e.target.value.replace(/\D/g,'').substring(0,16);
+    e.target.value=v.replace(/(.{4})/g,'$1 ').trim();
+  }
+  if(e.target.id==='fexp'){
+    let v=e.target.value.replace(/\D/g,'').substring(0,4);
+    if(v.length>2) v=v.substring(0,2)+'/'+v.substring(2);
+    e.target.value=v;
+  }
+});
+
+renderProducts();
+updateCartUI();
+</script>
+</body>
+</html>
